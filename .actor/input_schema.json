@@ -1,0 +1,34 @@
+{
+  "title": "MCP Doctor Scanner Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "configJson": {
+      "title": "Inline MCP Config JSON",
+      "type": "string",
+      "description": "Optional JSON/JSONC string containing mcpServers / servers / mcp configuration to audit safely.",
+      "editor": "textarea"
+    },
+    "configUrls": {
+      "title": "Public MCP Config URLs",
+      "type": "array",
+      "description": "Optional list of raw HTTPS URLs pointing to .mcp.json or mcp.json files.",
+      "editor": "stringList",
+      "default": []
+    },
+    "githubRepos": {
+      "title": "Public GitHub Repositories (owner/repo)",
+      "type": "array",
+      "description": "Optional list of public GitHub repositories to scan for common MCP config files.",
+      "editor": "stringList",
+      "default": []
+    },
+    "runDemoIfEmpty": {
+      "title": "Run Demo Scan When Input Empty",
+      "type": "boolean",
+      "description": "When no configJson, configUrls, or githubRepos are provided, run against a deterministic sample MCP config.",
+      "default": true,
+      "editor": "checkbox"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-doctor-scanner",
+  "title": "MCP Security & Token Budget Scanner",
+  "description": "Zero-code-execution static security auditor for Model Context Protocol (MCP) configs (.mcp.json, claude_desktop_config.json, opencode.json). Detects hardcoded secrets, dangerous shell wrappers, unpinned npx/uvx packages, and context token overhead.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "buildTag": "latest"
+}
