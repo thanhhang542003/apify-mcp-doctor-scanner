@@ -1,0 +1,13 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "MCP Security & Token Budget Scanner Output",
+  "description": "Structured static security audit reports, detected findings, remediation guidance, and context token budget estimates stored in the default dataset.",
+  "properties": {
+    "auditReports": {
+      "type": "string",
+      "title": "MCP Security Audit Reports",
+      "description": "JSON items containing security score (0-100), grade (A-F), severity counts, findings, remediation steps, and estimated token tax.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
