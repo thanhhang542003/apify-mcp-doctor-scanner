@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "target": {
+        "type": "string",
+        "description": "Scanned MCP configuration target label or source URL."
+      },
+      "score": {
+        "type": "integer",
+        "description": "Overall static security score from 0 to 100."
+      },
+      "grade": {
+        "type": "string",
+        "description": "Security letter grade (A-F)."
+      },
+      "serverCount": {
+        "type": "integer",
+        "description": "Number of MCP servers found in the config."
+      },
+      "totalFindings": {
+        "type": "integer",
+        "description": "Total active security and hygiene findings detected."
+      },
+      "estimatedTokenTax": {
+        "type": "integer",
+        "description": "Estimated context-window token overhead for configured MCP tools."
+      },
+      "severityCounts": {
+        "type": "object",
+        "description": "Counts of findings grouped by severity level."
+      },
+      "findings": {
+        "type": "array",
+        "description": "Detailed security findings with ruleId, severity, title, and remediation."
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "MCP Security Audit Overview",
+      "transformation": {
+        "fields": [
+          "target",
+          "grade",
+          "score",
+          "serverCount",
+          "totalFindings",
+          "estimatedTokenTax"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "target": { "label": "Target", "format": "text" },
+          "grade": { "label": "Grade", "format": "text" },
+          "score": { "label": "Score", "format": "number" },
+          "serverCount": { "label": "Servers", "format": "number" },
+          "totalFindings": { "label": "Findings", "format": "number" },
+          "estimatedTokenTax": { "label": "Token Tax", "format": "number" }
+        }
+      }
+    }
+  }
+}
