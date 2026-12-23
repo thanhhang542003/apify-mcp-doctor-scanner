@@ -7,27 +7,31 @@
       "title": "Inline MCP Config JSON",
       "type": "string",
       "description": "Optional JSON/JSONC string containing mcpServers / servers / mcp configuration to audit safely.",
-      "editor": "textarea"
+      "editor": "textarea",
+      "prefill": "{\n  \"mcpServers\": {\n    \"filesystem\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem@1.0.0\", \"./workspace\"]\n    }\n  }\n}"
     },
     "configUrls": {
       "title": "Public MCP Config URLs",
       "type": "array",
       "description": "Optional list of raw HTTPS URLs pointing to .mcp.json or mcp.json files.",
       "editor": "stringList",
-      "default": []
+      "default": [],
+      "prefill": []
     },
     "githubRepos": {
       "title": "Public GitHub Repositories (owner/repo)",
       "type": "array",
       "description": "Optional list of public GitHub repositories to scan for common MCP config files.",
       "editor": "stringList",
-      "default": []
+      "default": [],
+      "prefill": ["modelcontextprotocol/servers"]
     },
     "runDemoIfEmpty": {
       "title": "Run Demo Scan When Input Empty",
       "type": "boolean",
       "description": "When no configJson, configUrls, or githubRepos are provided, run against a deterministic sample MCP config.",
       "default": true,
+      "prefill": true,
       "editor": "checkbox"
     }
   }
